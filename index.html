@@ -2,143 +2,579 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Finanças Ap05</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>Finanças Ap05</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: #f1f5f9;
-      padding: 24px;
-    }
+:root {
+  --navy: #14243a;
+  --blue: #315cf5;
+  --green: #16a36a;
+  --bg: #f5f7fb;
+  --text: #202b3c;
+  --muted: #8792a5;
+  --line: #edf0f5;
+  --white: #fff;
+}
 
-    header {
-      margin-bottom: 30px;
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    header h1 {
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
 
-    header p {
-      color: #94a3b8;
-    }
+.app { min-height: 100vh; display: flex; }
 
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
+.sidebar {
+  width: 250px;
+  background: var(--navy);
+  color: white;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
 
-    .card {
-      background: #1e293b;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid #334155;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 38px;
+}
 
-    .card p {
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+}
 
-    .card h2 {
-      font-size: 25px;
-    }
+.brand h2 { font-size: 17px; letter-spacing: -.5px; }
+.brand span { display: block; color: #9eacc1; font-size: 11px; margin-top: 3px; }
 
-    .green {
-      color: #4ade80;
-    }
+.nav-label {
+  color: #7789a2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin: 18px 0 10px;
+}
 
-    .red {
-      color: #fb7185;
-    }
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  margin: 3px 0;
+  border-radius: 9px;
+  color: #b9c5d6;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
 
-    .section {
-      margin-top: 30px;
-      background: #1e293b;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid #334155;
-    }
+.nav a:hover, .nav a.active {
+  color: white;
+  background: #263b59;
+}
 
-    .section h2 {
-      margin-bottom: 16px;
-    }
+.nav a.active { box-shadow: inset 3px 0 #6f8aff; }
+.nav-icon { width: 19px; text-align: center; font-size: 17px; }
 
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
+.sidebar-bottom { margin-top: auto; }
 
-    button:hover {
-      background: #1d4ed8;
-    }
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #30425a;
+  padding: 20px 8px 0;
+}
 
-    @media (max-width: 600px) {
-      body {
-        padding: 16px;
-      }
-    }
-  </style>
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #dce5ff;
+  color: #315cf5;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.profile strong { font-size: 12px; display: block; }
+.profile small { font-size: 10px; color: #9eacc1; }
+
+main { flex: 1; min-width: 0; padding: 30px 38px; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.greeting small { color: var(--muted); font-size: 12px; }
+.greeting h1 { font-size: 25px; letter-spacing: -.8px; margin-top: 5px; }
+
+.top-actions { display: flex; align-items: center; gap: 12px; }
+
+.month {
+  border: 1px solid #e3e8f0;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: #526075;
+  font: inherit;
+  font-size: 12px;
+}
+
+.notification {
+  width: 39px;
+  height: 39px;
+  border: 1px solid #e3e8f0;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 { font-size: 15px; }
+.section-heading span { color: var(--muted); font-size: 11px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 3px 12px rgba(25,40,70,.025);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.card-label { color: #7e8a9d; font-size: 12px; font-weight: 500; }
+
+.card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.icon-blue { background: #edf1ff; }
+.icon-green { background: #e8f8f0; }
+.icon-red { background: #fff0f0; }
+.icon-orange { background: #fff4e8; }
+
+.card-value {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  white-space: nowrap;
+}
+
+.card-note { font-size: 10px; color: var(--muted); margin-top: 9px; }
+.positive { color: var(--green); }
+.negative { color: #e05c63; }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 3px 12px rgba(25,40,70,.025);
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.panel-title h3 { font-size: 14px; }
+.panel-title small { color: var(--muted); font-size: 10px; }
+
+.chart-area {
+  height: 190px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 46px,
+    #f1f3f7 47px,
+    transparent 48px
+  );
+  padding: 10px 8px 0;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: 100%;
+  gap: 5px;
+}
+
+.bar {
+  width: min(20px, 40%);
+  border-radius: 5px 5px 0 0;
+  background: #dbe4ff;
+}
+
+.bar.main { background: var(--blue); }
+
+.month-labels {
+  display: flex;
+  justify-content: space-around;
+  color: #9aa4b3;
+  font-size: 10px;
+  padding-top: 12px;
+}
+
+.legend { display: flex; gap: 17px; margin-top: 17px; }
+.legend span { color: #8590a0; font-size: 10px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 0 4px;
+}
+
+.progress-ring {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue) 0deg 90deg, #edf0f6 90deg 360deg);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.progress-ring:after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background: white;
+  border-radius: 50%;
+}
+
+.progress-text { position: relative; z-index: 1; text-align: center; }
+.progress-text strong { display: block; font-size: 25px; }
+.progress-text small { color: var(--muted); font-size: 10px; }
+
+.goal p { color: var(--muted); font-size: 11px; margin-top: 17px; }
+.goal strong { font-size: 13px; margin-top: 5px; }
+
+.transactions { margin-top: 18px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th {
+  color: #9aa4b3;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  font-size: 11px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #f2f4f7;
+  white-space: nowrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #a3acba;
+  font-size: 10px;
+  padding: 25px 0 5px;
+}
+
+.mobile-menu {
+  display: none;
+  border: 0;
+  background: white;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 19px;
+}
+
+@media(max-width: 1050px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  main { padding: 25px; }
+}
+
+@media(max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    z-index: 5;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    transition: .25s;
+  }
+  .sidebar.open { left: 0; }
+  .mobile-menu { display: block; }
+  main { padding: 20px 15px; }
+  .topbar { gap: 10px; align-items: flex-start; }
+  .greeting h1 { font-size: 20px; }
+  .top-actions { gap: 6px; }
+  .month { padding: 9px 8px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .cards { gap: 10px; }
+  .card { padding: 15px; }
+  .card-value { font-size: 18px; }
+  .section-heading { margin-top: 5px; }
+}
+</style>
 </head>
 
 <body>
+<div class="app">
 
-  <header>
-    <h1>Finanças Ap05</h1>
-    <p>Controle financeiro da nossa família</p>
-  </header>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">A5</div>
+    <div>
+      <h2>Finanças Ap05</h2>
+      <span>Gestão financeira familiar</span>
+    </div>
+  </div>
 
-  <main>
-    <div class="dashboard">
+  <div class="nav-label">PRINCIPAL</div>
+  <nav class="nav">
+    <a href="#" class="active"><span class="nav-icon">⌂</span> Visão geral</a>
+    <a href="#"><span class="nav-icon">↕</span> Lançamentos</a>
+    <a href="#"><span class="nav-icon">▤</span> Contas e cartões</a>
+    <a href="#"><span class="nav-icon">▥</span> Orçamento</a>
+  </nav>
 
-      <div class="card">
-        <p>Patrimônio total</p>
-        <h2>R$ 0,00</h2>
+  <div class="nav-label">PATRIMÔNIO</div>
+  <nav class="nav">
+    <a href="#"><span class="nav-icon">◈</span> Investimentos</a>
+    <a href="#"><span class="nav-icon">⌂</span> Bens e patrimônio</a>
+    <a href="#"><span class="nav-icon">▧</span> Relatórios</a>
+  </nav>
+
+  <div class="nav-label">FAMÍLIA</div>
+  <nav class="nav">
+    <a href="#"><span class="nav-icon">♧</span> Membros</a>
+    <a href="#"><span class="nav-icon">⚙</span> Configurações</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar">F</div>
+      <div>
+        <strong>Família Ap05</strong>
+        <small>Espaço compartilhado</small>
       </div>
+    </div>
+  </div>
+</aside>
 
-      <div class="card">
-        <p>Receitas do mês</p>
-        <h2 class="green">R$ 0,00</h2>
+<main>
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+      <div class="greeting">
+        <small>SEGUNDA-FEIRA, 14 DE DEZEMBRO</small>
+        <h1>Visão geral</h1>
       </div>
-
-      <div class="card">
-        <p>Despesas do mês</p>
-        <h2 class="red">R$ 0,00</h2>
-      </div>
-
-      <div class="card">
-        <p>Saldo do mês</p>
-        <h2>R$ 0,00</h2>
-      </div>
-
     </div>
 
-    <section class="section">
-      <h2>Visão geral</h2>
-      <p>Bem-vindos ao controle financeiro da família.</p>
-      <br>
-      <button onclick="alert('Em breve: cadastro de lançamentos!')">
-        Novo lançamento
-      </button>
-    </section>
-  </main>
+    <div class="top-actions">
+      <select class="month" aria-label="Selecionar período">
+        <option>Dezembro 2026</option>
+        <option>Novembro 2026</option>
+        <option>Outubro 2026</option>
+      </select>
+      <button class="notification" title="Notificações">♧</button>
+    </div>
+  </header>
 
+  <div class="section-heading">
+    <h2>Resumo financeiro</h2>
+    <span>Visão consolidada da família</span>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Patrimônio total</span>
+        <div class="card-icon icon-blue">◈</div>
+      </div>
+      <div class="card-value">R$ 0,00</div>
+      <div class="card-note">Todos os bens e investimentos</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Receitas do mês</span>
+        <div class="card-icon icon-green">↗</div>
+      </div>
+      <div class="card-value positive">R$ 0,00</div>
+      <div class="card-note">Total recebido no período</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Despesas do mês</span>
+        <div class="card-icon icon-red">↘</div>
+      </div>
+      <div class="card-value negative">R$ 0,00</div>
+      <div class="card-note">Total gasto no período</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Saldo do mês</span>
+        <div class="card-icon icon-orange">＝</div>
+      </div>
+      <div class="card-value">R$ 0,00</div>
+      <div class="card-note">Receitas menos despesas</div>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section class="panel">
+      <div class="panel-title">
+        <h3>Evolução financeira</h3>
+        <small>Últimos 6 meses · demonstração visual</small>
+      </div>
+
+      <div class="chart-area">
+        <div class="bar-group"><div class="bar" style="height:35%"></div><div class="bar main" style="height:48%"></div></div>
+        <div class="bar-group"><div class="bar" style="height:45%"></div><div class="bar main" style="height:55%"></div></div>
+        <div class="bar-group"><div class="bar" style="height:40%"></div><div class="bar main" style="height:64%"></div></div>
+        <div class="bar-group"><div class="bar" style="height:52%"></div><div class="bar main" style="height:68%"></div></div>
+        <div class="bar-group"><div class="bar" style="height:48%"></div><div class="bar main" style="height:78%"></div></div>
+        <div class="bar-group"><div class="bar" style="height:57%"></div><div class="bar main" style="height:88%"></div></div>
+      </div>
+
+      <div class="month-labels">
+        <span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#dbe4ff"></i>Despesas</span>
+        <span><i class="dot" style="background:#315cf5"></i>Receitas</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h3>Meta patrimonial</h3>
+        <small>Objetivo da família</small>
+      </div>
+
+      <div class="goal">
+        <div class="progress-ring">
+          <div class="progress-text">
+            <strong>25%</strong>
+            <small>da meta</small>
+          </div>
+        </div>
+        <p>Objetivo financeiro</p>
+        <strong>R$ 1.000.000,00</strong>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel transactions">
+    <div class="panel-title">
+      <h3>Últimos lançamentos</h3>
+      <small>Movimentações recentes</small>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>DESCRIÇÃO</th>
+            <th>CATEGORIA</th>
+            <th>RESPONSÁVEL</th>
+            <th>DATA</th>
+            <th>VALOR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="empty">
+              Seus lançamentos aparecerão aqui quando cadastrarmos as movimentações.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer">
+    Finanças Ap05 · Controle financeiro familiar
+  </div>
+</main>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
 </body>
 </html>
