@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Finanças Ap05</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: #f1f5f9;
+      padding: 24px;
+    }
+
+    header {
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #94a3b8;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+
+    .card p {
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 25px;
+    }
+
+    .green {
+      color: #4ade80;
+    }
+
+    .red {
+      color: #fb7185;
+    }
+
+    .section {
+      margin-top: 30px;
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+
+    .section h2 {
+      margin-bottom: 16px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Finanças Ap05</h1>
+    <p>Controle financeiro da nossa família</p>
+  </header>
+
+  <main>
+    <div class="dashboard">
+
+      <div class="card">
+        <p>Patrimônio total</p>
+        <h2>R$ 0,00</h2>
+      </div>
+
+      <div class="card">
+        <p>Receitas do mês</p>
+        <h2 class="green">R$ 0,00</h2>
+      </div>
+
+      <div class="card">
+        <p>Despesas do mês</p>
+        <h2 class="red">R$ 0,00</h2>
+      </div>
+
+      <div class="card">
+        <p>Saldo do mês</p>
+        <h2>R$ 0,00</h2>
+      </div>
+
+    </div>
+
+    <section class="section">
+      <h2>Visão geral</h2>
+      <p>Bem-vindos ao controle financeiro da família.</p>
+      <br>
+      <button onclick="alert('Em breve: cadastro de lançamentos!')">
+        Novo lançamento
+      </button>
+    </section>
+  </main>
+
+</body>
+</html>
