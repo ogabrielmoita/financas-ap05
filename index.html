@@ -212,7 +212,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="notice"><strong>Contas a pagar:</strong> cadastre compromissos futuros. Ao marcar como paga, o sistema registra a despesa na conta escolhida e vincula o lançamento à conta, evitando uma baixa sem histórico. Se a despesa já foi lançada manualmente, não marque novamente aqui.</div>
     <div class="stats"><div class="stat dark"><div class="stat-label">Total do mês</div><div id="billPageTotal" class="stat-value">R$ 0,00</div></div><div class="stat"><div class="stat-label">Pagas</div><div id="billPagePaid" class="stat-value positive">R$ 0,00</div></div><div class="stat"><div class="stat-label">Em aberto</div><div id="billPageOpen" class="stat-value negative">R$ 0,00</div></div><div class="stat"><div class="stat-label">Vencidas</div><div id="billPageOverdue" class="stat-value negative">0</div></div></div>
     <div class="grid-two">
-     <div class="panel"><div class="panel-title">Cadastrar conta a pagar</div><form id="billForm"><div class="field"><label>DESCRIÇÃO</label><input id="billDescription" required placeholder="Ex.: Aluguel, energia, internet"></div><div class="form-grid"><div class="field"><label>VALOR (R$)</label><input id="billAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>VENCIMENTO</label><input id="billDueDate" type="date" required></div><div class="field"><label>CATEGORIA</label><select id="billCategory"><option value="">Sem categoria</option></select></div><div class="field"><label>RESPONSÁVEL</label><select id="billOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div></div><div class="field"><label>OBSERVAÇÃO</label><textarea id="billNotes" rows="2"></textarea></div><button class="btn full" type="submit">CADASTRAR CONTA</button><div id="billMessage" class="error"></div></form></div>
+     <div class="panel"><div class="panel-title">Cadastrar conta a pagar</div><form id="billForm"><div class="field"><label>DESCRIÇÃO</label><input id="billDescription" required placeholder="Ex.: Aluguel, energia, internet"></div><div class="form-grid"><div class="field"><label>VALOR (R$)</label><input id="billAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>VENCIMENTO</label><input id="billDueDate" type="date" required></div><div class="field"><label>CATEGORIA</label><select id="billCategory"><option value="">Sem categoria</option></select></div><div class="field"><label>RESPONSÁVEL</label><select id="billOwner"><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select></div></div><div class="field"><label>OBSERVAÇÃO</label><textarea id="billNotes" rows="2"></textarea></div><button class="btn full" type="submit">CADASTRAR CONTA</button><div id="billMessage" class="error"></div></form></div>
      <div class="panel"><div class="panel-title">Contas cadastradas</div><div class="filter-row" style="margin:12px 0"><select id="billFilter"><option value="all">Todas</option><option value="open">Em aberto</option><option value="paid">Pagas</option><option value="overdue">Vencidas</option></select></div><div id="billsList"><div class="empty">Nenhuma conta cadastrada.</div></div></div>
     </div>
    </section>
@@ -225,7 +225,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <form id="accountForm">
        <div class="field"><label>NOME DA CONTA</label><input id="accountName" required placeholder="Ex.: Banco principal"></div>
        <div class="field"><label>TIPO DE CONTA</label><select id="accountType"><option value="bank">Conta bancária</option><option value="cash">Dinheiro / carteira</option><option value="savings">Poupança</option><option value="other">Outro</option></select></div>
-       <div class="field"><label>TITULARIDADE</label><select id="accountOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div>
+       <div class="field"><label>TITULARIDADE</label><select id="accountOwner"><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select></div>
        <div class="field"><label>SALDO INICIAL NA DATA DE CADASTRO</label><input id="accountOpening" type="number" min="0" step=".01" value="0" required></div>
        <button class="btn full" type="submit">SALVAR CONTA</button><div id="accountMessage" class="error"></div>
       </form>
@@ -266,7 +266,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div class="field"><label>QUANTIDADE</label><input id="investmentQuantity" type="number" min="0" step="0.000001" value="0"></div>
         <div class="field"><label>PREÇO MÉDIO / CUSTO UNITÁRIO</label><input id="investmentAverage" type="number" min="0" step=".0001" value="0"></div>
         <div class="field wide"><label>VALOR ATUAL (R$)</label><input id="investmentCurrent" type="number" min="0" step=".01" required placeholder="0,00"></div>
-        <div class="field wide"><label>TITULARIDADE</label><select id="investmentOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div>
+        <div class="field wide"><label>TITULARIDADE</label><select id="investmentOwner"><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select></div>
        </div>
        <button class="btn full" type="submit">CADASTRAR INVESTIMENTO</button><div id="investmentMessage" class="error"></div>
       </form>
@@ -288,7 +288,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
        <div class="field"><label>CATEGORIA</label><select id="transactionCategory"><option value="">Sem categoria</option></select></div>
        <div class="field hidden" id="fromField"><label>CONTA DE ORIGEM</label><select id="fromAccount"></select></div>
        <div class="field hidden" id="toField"><label>CONTA DE DESTINO</label><select id="toAccount"></select></div>
-       <div class="field"><label>RESPONSÁVEL</label><select id="transactionOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div>
+       <div class="field"><label>RESPONSÁVEL</label><select id="transactionOwner"><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select></div>
        <div class="field wide"><label>OBSERVAÇÃO</label><textarea id="transactionNotes" rows="2" placeholder="Detalhes adicionais"></textarea></div>
       </div>
       <div class="notice">Transferências não são receitas nem despesas. Para pagar cartão, transfira da conta bancária para a conta do cartão.</div>
@@ -300,7 +300,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
    <section id="page-transactions" class="section">
     <div class="panel">
      <div class="panel-head"><div class="panel-title">Histórico de movimentações</div><div class="filter-row">
-      <select id="ownerFilter"><option value="all">Todos os responsáveis</option><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select>
+      <select id="ownerFilter"><option value="all">Todos os responsáveis</option><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select>
       <select id="typeFilter"><option value="all">Todos os tipos</option><option value="income">Receitas</option><option value="expense">Despesas</option><option value="transfer">Transferências</option></select>
      </div></div>
      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Responsável</th><th>Valor</th></tr></thead><tbody id="transactionsTable"></tbody></table></div>
@@ -366,7 +366,7 @@ let calendarCursor=new Date(),selectedCalendarDate=todayISO();
 
 const money=v=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(v||0));
 const dateBR=v=>{if(!v)return "-";const p=v.split("-");return `${p[2]}/${p[1]}/${p[0]}`};
-const ownerName=v=>({shared:"Compartilhado",me:"Meu",spouse:"Cônjuge"}[v]||v||"-");
+const ownerName=v=>({shared:"Compartilhado",me:"Gabriel",spouse:"Rafaela"}[v]||v||"-");
 const typeName=v=>({income:"Receita",expense:"Despesa",transfer:"Transferência"}[v]||v);
 const accountTypeName=v=>({bank:"Conta bancária",cash:"Dinheiro / carteira",savings:"Poupança",investment:"Investimentos",credit_card:"Cartão de crédito",other:"Outro"}[v]||v);
 const assetTypeName=v=>({fixed_income:"Renda fixa",stock:"Ação",reit:"FII",etf:"ETF",fund:"Fundo",crypto:"Criptoativo",other:"Outro"}[v]||v);
@@ -839,7 +839,7 @@ function addCardForm(){
  panel.innerHTML=`<div class="panel-title">Adicionar cartão de crédito</div>
  <form id="cardCreateForm"><div class="form-grid">
  <div class="field"><label>NOME DO CARTÃO</label><input id="cardName" required placeholder="Ex.: Cartão principal"></div>
- <div class="field"><label>TITULARIDADE</label><select id="cardOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div>
+ <div class="field"><label>TITULARIDADE</label><select id="cardOwner"><option value="shared">Compartilhado</option><option value="me">Gabriel</option><option value="spouse">Rafaela</option></select></div>
  <div class="field"><label>LIMITE TOTAL (R$)</label><input id="cardLimit" type="number" min="0" step=".01" required></div>
  <div class="field"><label>DIA DE FECHAMENTO</label><input id="cardClosing" type="number" min="1" max="31" placeholder="Ex.: 10"></div>
  <div class="field"><label>DIA DE VENCIMENTO</label><input id="cardDue" type="number" min="1" max="31" placeholder="Ex.: 17"></div>
