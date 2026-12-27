@@ -734,20 +734,54 @@ function renderReminderBox(groups){
   g.bills.slice(0,5).map(b=>`${escapeHTML(b.description)}: ${money(b.amount)} (${dateBR(b.due_date)})`).join("<br>")+
   (g.bills.length>5?`<br>e mais ${g.bills.length-5}`:"")+`</div>`).join("");
  if(state==="denied")html+='<div>⚠️ <strong>As notificações estão bloqueadas neste navegador.</strong> Para liberar, toque no cadeado ou ícone ao lado do endereço do site, permita "Notificações" e recarregue a página.</div>';
- if(state==="unsupported")html+='<div>⚠️ <strong>Este navegador não mostra notificações.</strong> Acompanhe os vencimentos por este aviso dentro do app.</div>';
+ if(state==="unsupported")html+='<div>⚠️ <strong>Este navegador não mostra notificações.</strong> No iPhone, instale o app na tela inicial. Enquanto isso, acompanhe os vencimentos por este aviso dentro do app.</div>';
  if(state==="default"&&groups.length)html+='<div><button type="button" class="btn small-btn" style="margin-top:6px" onclick="enableReminders()">Ativar notificações</button></div>';
  box.innerHTML=html;
  box.classList.toggle("hidden",!html);
  box.style.borderColor=groups.some(g=>g.title==="Vencidas")?"var(--red)":"";
 }
 
+/* WEB PUSH: lembretes com o app fechado. Esta chave é a PÚBLICA, pode ficar no app. */
+const VAPID_PUBLIC_KEY="BPQexS-9WCK730uEUri2x7_tDgLTx5gwhuKkbixQHtJFsdVta1twnXXSLLi1_a8HPQTwfpPwO0F4OdSeRJxfSnY";
+
+function urlBase64ToUint8Array(text){
+ const base64=(text+"=".repeat((4-text.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");
+ return Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+}
+async function savePushSubscription(){
+ const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error("o app ainda não terminou de instalar. Recarregue e tente de novo")),10000))]);
+ const key=urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+ const subscribe=()=>registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+ let subscription=await registration.pushManager.getSubscription();
+ /* Se a inscrição antiga usa outra chave, refaz */
+ const oldKey=subscription?.options?.applicationServerKey;
+ if(oldKey&&new Uint8Array(oldKey).join()!==key.join()){await subscription.unsubscribe();subscription=null}
+ if(!subscription)subscription=await subscribe();
+ const save=sub=>{const {keys}=sub.toJSON();return ap05Client.from("push_subscriptions").upsert({user_id:currentUser.id,household_id:currentHousehold.id,endpoint:sub.endpoint,p256dh:keys.p256dh,auth:keys.auth},{onConflict:"endpoint"})};
+ let {error}=await save(subscription);
+ /* Aparelho antes usado por outro login: cria uma inscrição nova só sua */
+ if(error?.code==="42501"){await subscription.unsubscribe();subscription=await subscribe();({error}=await save(subscription))}
+ if(error)throw error;
+}
+let savingPush=false;
 async function enableReminders(){
- if(notificationState()==="default"){
-  try{await Notification.requestPermission()}catch(e){console.error(e);notificationFailed=true}
- }
- const state=notificationState();
- toast(state==="granted"?"Notificações ativadas.":state==="denied"?"Notificações bloqueadas. Veja o aviso na tela.":state==="unsupported"?"Este navegador não mostra notificações.":"Notificações ainda não ativadas.");
- checkDueReminders();
+ if(savingPush)return;
+ if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){toast("Este navegador não aceita lembretes. No iPhone, instale o app na tela inicial.");checkDueReminders();return}
+ savingPush=true;
+ try{
+  const permission=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
+  if(permission!=="granted"){toast(permission==="denied"?"Notificações bloqueadas. Veja o aviso na tela.":"Notificações ainda não ativadas.");return}
+  if(!currentUser||!currentHousehold){toast("Crie o espaço familiar (menu Família) antes de ativar.");return}
+  await savePushSubscription();
+  notificationFailed=false;
+  toast("Lembretes ativados neste aparelho.");
+ }catch(e){console.error(e);toast("Não foi possível ativar os lembretes: "+e.message)}
+ finally{savingPush=false;checkDueReminders()}
+}
+async function showLocalNotification(body){
+ const registration="serviceWorker" in navigator?await navigator.serviceWorker.getRegistration():null;
+ if(registration?.active)return registration.showNotification("Finanças Ap05",{body,icon:"/icon-192.png",tag:"ap05-vencimentos"});
+ new Notification("Finanças Ap05",{body});
 }
 
 function checkDueReminders(){
@@ -758,10 +792,9 @@ function checkDueReminders(){
   const key="ap05_due_notice_"+currentHousehold?.id+"_"+todayISO();
   const signature=groups.map(g=>g.title+":"+g.bills.map(b=>b.id).sort().join(",")).join("|");
   if(sessionStorage.getItem(key)!==signature){
-   try{
-    new Notification("Finanças Ap05",{body:groups.map(g=>`${g.title}: ${g.bills.length} (${money(sumBills(g.bills))})`).join("\n")});
-    sessionStorage.setItem(key,signature);
-   }catch(e){console.error(e);notificationFailed=true} /* comum em celulares Android */
+   sessionStorage.setItem(key,signature);
+   showLocalNotification(groups.map(g=>`${g.title}: ${g.bills.length} (${money(sumBills(g.bills))})`).join("\n"))
+    .catch(e=>{console.error(e);sessionStorage.removeItem(key);notificationFailed=true;renderReminderBox(groups)});
   }
  }
  renderReminderBox(groups);
@@ -926,6 +959,9 @@ if("serviceWorker" in navigator){
   botao.addEventListener("click",()=>location.reload());
   document.body.appendChild(botao);
  }
+ /* Toque na notificação com o app já aberto: vai para a tela inicial */
+ navigator.serviceWorker.addEventListener("message",e=>{if(e.data?.type==="ap05-abrir-inicio"&&currentUser)showPage("dashboard")});
+
  /* Na primeira instalação não há versão anterior, então não avisa */
  const jaTinhaVersao=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(jaTinhaVersao)avisarNovaVersao()});

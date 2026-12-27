@@ -39,3 +39,30 @@ self.addEventListener("fetch", (event) => {
     }
   })());
 });
+
+/* ---------- Notificações push (chegam mesmo com o app fechado) ---------- */
+self.addEventListener("push", (event) => {
+  let texto = "Lembrete Finanças Ap05: hora de registrar os lançamentos diários!";
+  try {
+    const dados = event.data?.json();
+    if (typeof dados?.body === "string") texto = dados.body;
+  } catch (erro) { /* mensagem sem formato: usa o texto padrão */ }
+  event.waitUntil(self.registration.showNotification("Finanças Ap05", {
+    body: texto,
+    icon: "/icon-192.png", // mesmo desenho do icon.svg (celulares não aceitam SVG aqui)
+    tag: "ap05-lembrete",  // um lembrete novo substitui o anterior
+    renotify: true
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const janelas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const aberta = janelas.find((j) => new URL(j.url).origin === self.location.origin);
+    if (!aberta) return self.clients.openWindow("/");
+    // App já aberto: só traz para a frente e vai para a tela inicial, sem recarregar
+    aberta.postMessage({ type: "ap05-abrir-inicio" });
+    return aberta.focus();
+  })());
+});
