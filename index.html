@@ -172,6 +172,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="top-actions"><button class="btn outline" onclick="enableReminders()">Ativar lembretes</button><button class="btn" onclick="showPage('new')">＋ Lançamento</button></div>
    </header>
 
+   <div id="reminderBox" class="notice hidden" role="status" aria-live="polite"></div>
+
    <section id="page-dashboard" class="section active">
     <div class="notice"><strong>Cadastre o saldo inicial de cada conta na data em que começar a utilizá-la. Depois disso, os saldos são atualizados pelas movimentações.</div>
     <div class="stats">
@@ -657,8 +659,67 @@ function renderFinanceCalendar(){const box=document.getElementById("financeCalen
 function selectCalendarDate(date){selectedCalendarDate=date;const rows=transactions.filter(t=>t.occurred_on===date);const box=document.getElementById("calendarDayDetails");if(box)box.innerHTML=`<strong>${dateBR(date)}</strong><br>`+(rows.length?rows.map(t=>`${escapeHTML(t.description)} — ${money(t.amount)} (${typeName(t.transaction_type)})`).join("<br>"):'Nenhum lançamento nesta data.');document.querySelectorAll(".calendar-day").forEach(b=>b.classList.toggle("selected",b.querySelector("strong")?.textContent===String(Number(date.slice(-2)))&&calendarCursor.getMonth()===Number(date.slice(5,7))-1))}
 document.getElementById("calendarPrev").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderFinanceCalendar();renderMonthlyChart()});document.getElementById("calendarNext").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderFinanceCalendar();renderMonthlyChart()});
 function renderMonthlyChart(){const box=document.getElementById("monthlyChart");if(!box)return;const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),days=new Date(y,m+1,0).getDate(),income=Array(days).fill(0),expense=Array(days).fill(0);transactions.forEach(t=>{if(t.occurred_on?.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)){const d=Number(t.occurred_on.slice(-2))-1;if(t.transaction_type==="income")income[d]+=Number(t.amount||0);if(t.transaction_type==="expense")expense[d]+=Number(t.amount||0)}});const max=Math.max(1,...income,...expense);document.getElementById("chartMonthLabel").textContent=new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});box.innerHTML=Array.from({length:days},(_,i)=>`<div class="chart-col"><div class="chart-bars"><div class="chart-bar income" title="Receitas: ${money(income[i])}" style="height:${income[i]/max*100}%"></div><div class="chart-bar expense" title="Despesas: ${money(expense[i])}" style="height:${expense[i]/max*100}%"></div></div><small>${i+1}</small></div>`).join("")}
-async function enableReminders(){if(!("Notification" in window))return alert("Este navegador não oferece notificações.");const p=await Notification.requestPermission();if(p==="granted"){toast("Permissão de notificações ativada.");checkDueReminders()}else alert("A permissão de notificações não foi concedida.")}
-function checkDueReminders(){if(!currentUser||!("Notification" in window)||Notification.permission!=="granted")return;const today=todayISO(),due=payableBills.filter(b=>b.status==="open"&&b.due_date<=today);const key="ap05_due_notice_"+currentHousehold?.id+"_"+today;if(due.length&&!sessionStorage.getItem(key)){new Notification("Finanças Ap05",{body:`Você tem ${due.length} conta(s) em aberto, totalizando ${money(due.reduce((s,b)=>s+Number(b.amount||0),0))}.`});sessionStorage.setItem(key,"1")}}
+/* LEMBRETES */
+let notificationFailed=false; /* vira true se o aparelho recusar mostrar a notificação */
+
+function notificationState(){
+ if(!("Notification" in window)||notificationFailed)return "unsupported";
+ return Notification.permission; /* "granted", "denied" ou "default" */
+}
+function isoPlusDays(days){const d=new Date();d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function dueGroups(){
+ const today=todayISO(),limit=isoPlusDays(3);
+ const open=payableBills.filter(b=>b.status==="open"&&b.due_date);
+ return [
+  {title:"Vencidas",bills:open.filter(b=>b.due_date<today)},
+  {title:"Vencem hoje",bills:open.filter(b=>b.due_date===today)},
+  {title:"Vencem em até 3 dias",bills:open.filter(b=>b.due_date>today&&b.due_date<=limit)}
+ ].filter(g=>g.bills.length);
+}
+const sumBills=list=>list.reduce((s,b)=>s+Number(b.amount||0),0);
+
+function renderReminderBox(groups){
+ const box=document.getElementById("reminderBox");if(!box)return;
+ const state=notificationState();
+ let html=groups.map(g=>`<div><strong>${g.title} (${g.bills.length}) — ${money(sumBills(g.bills))}</strong><br>`+
+  g.bills.slice(0,5).map(b=>`${escapeHTML(b.description)}: ${money(b.amount)} (${dateBR(b.due_date)})`).join("<br>")+
+  (g.bills.length>5?`<br>e mais ${g.bills.length-5}`:"")+`</div>`).join("");
+ if(state==="denied")html+='<div>⚠️ <strong>As notificações estão bloqueadas neste navegador.</strong> Para liberar, toque no cadeado ou ícone ao lado do endereço do site, permita "Notificações" e recarregue a página.</div>';
+ if(state==="unsupported")html+='<div>⚠️ <strong>Este navegador não mostra notificações.</strong> Acompanhe os vencimentos por este aviso dentro do app.</div>';
+ if(state==="default"&&groups.length)html+='<div><button type="button" class="btn small-btn" style="margin-top:6px" onclick="enableReminders()">Ativar notificações</button></div>';
+ box.innerHTML=html;
+ box.classList.toggle("hidden",!html);
+ box.style.borderColor=groups.some(g=>g.title==="Vencidas")?"var(--red)":"";
+}
+
+async function enableReminders(){
+ if(notificationState()==="default"){
+  try{await Notification.requestPermission()}catch(e){console.error(e);notificationFailed=true}
+ }
+ const state=notificationState();
+ toast(state==="granted"?"Notificações ativadas.":state==="denied"?"Notificações bloqueadas. Veja o aviso na tela.":state==="unsupported"?"Este navegador não mostra notificações.":"Notificações ainda não ativadas.");
+ checkDueReminders();
+}
+
+function checkDueReminders(){
+ if(!currentUser){renderReminderBox([]);return}
+ const groups=dueGroups();
+ if(groups.length&&notificationState()==="granted"){
+  /* avisa uma vez por dia; avisa de novo se a lista de contas mudar */
+  const key="ap05_due_notice_"+currentHousehold?.id+"_"+todayISO();
+  const signature=groups.map(g=>g.title+":"+g.bills.map(b=>b.id).sort().join(",")).join("|");
+  if(sessionStorage.getItem(key)!==signature){
+   try{
+    new Notification("Finanças Ap05",{body:groups.map(g=>`${g.title}: ${g.bills.length} (${money(sumBills(g.bills))})`).join("\n")});
+    sessionStorage.setItem(key,signature);
+   }catch(e){console.error(e);notificationFailed=true} /* comum em celulares Android */
+  }
+ }
+ renderReminderBox(groups);
+}
+/* Reconfere ao voltar para o app e a cada hora (caso vire o dia) */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
+setInterval(checkDueReminders,60*60*1000);
 
 /* CARTÕES */
 function renderCards(){
