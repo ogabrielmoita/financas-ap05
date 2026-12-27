@@ -170,6 +170,8 @@ td.empty{display:block;text-align:center;padding:14px}
 .btn.outline:hover{border-color:var(--green);color:var(--yellow)}
 .bell-btn,.bell-btn.outline{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #D9C7A0}
 .bell-btn svg{width:18px;height:18px}
+.btn.bell-btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.btn.bell-btn.error{background:#fff;border-color:var(--red);color:var(--red)}
 </style>
 </head>
 <body>
@@ -736,9 +738,10 @@ function renderReminderBox(groups){
  if(state==="denied")html+='<div>⚠️ <strong>As notificações estão bloqueadas neste navegador.</strong> Para liberar, toque no cadeado ou ícone ao lado do endereço do site, permita "Notificações" e recarregue a página.</div>';
  if(state==="unsupported")html+='<div>⚠️ <strong>Este navegador não mostra notificações.</strong> No iPhone, instale o app na tela inicial. Enquanto isso, acompanhe os vencimentos por este aviso dentro do app.</div>';
  if(state==="default"&&groups.length)html+='<div><button type="button" class="btn small-btn" style="margin-top:6px" onclick="enableReminders()">Ativar notificações</button></div>';
+ if(pushError)html=`<div style="color:var(--red)"><strong>Erro ao salvar os lembretes no Supabase.</strong> Eles podem não chegar neste aparelho.<br>${escapeHTML(pushError)}<br><button type="button" class="btn small-btn" style="margin-top:6px" onclick="enableReminders()">Tentar de novo</button></div>`+html;
  box.innerHTML=html;
  box.classList.toggle("hidden",!html);
- box.style.borderColor=groups.some(g=>g.title==="Vencidas")?"var(--red)":"";
+ box.style.borderColor=pushError||groups.some(g=>g.title==="Vencidas")?"var(--red)":"";
 }
 
 /* WEB PUSH: lembretes com o app fechado. Esta chave é a PÚBLICA, pode ficar no app. */
@@ -763,7 +766,32 @@ async function savePushSubscription(){
  if(error?.code==="42501"){await subscription.unsubscribe();subscription=await subscribe();({error}=await save(subscription))}
  if(error)throw error;
 }
-let savingPush=false;
+let savingPush=false,syncingPush=false,syncedPush="",pushActive=false,pushError="";
+
+const pushErrorText=e=>(e?.message||String(e))+(e?.code?` (código ${e.code})`:"");
+function paintBell(){
+ const bell=document.querySelector(".bell-btn");if(!bell)return;
+ const label=pushError?"Erro ao salvar os lembretes. Toque para tentar de novo":pushActive?"Lembretes ativados":"Ativar lembretes";
+ bell.classList.toggle("on",pushActive&&!pushError);
+ bell.classList.toggle("error",!!pushError);
+ bell.title=label;bell.setAttribute("aria-label",label);
+}
+/* Pergunta ao navegador se este aparelho já está inscrito e confirma o registro no Supabase */
+async function syncBell(){
+ if(syncingPush||savingPush)return;
+ syncingPush=true;
+ try{
+  if(!currentUser||!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)||Notification.permission!=="granted"){pushActive=false;pushError="";return}
+  const registration=await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  pushActive=!!subscription;
+  if(!subscription||!currentHousehold)return;
+  const key=currentUser.id+currentHousehold.id+subscription.endpoint;
+  if(syncedPush!==key){await savePushSubscription();syncedPush=key}
+  pushError="";
+ }catch(e){console.error(e);pushError=pushErrorText(e)}
+ finally{syncingPush=false;paintBell();renderReminderBox(currentUser?dueGroups():[])}
+}
 async function enableReminders(){
  if(savingPush)return;
  if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){toast("Este navegador não aceita lembretes. No iPhone, instale o app na tela inicial.");checkDueReminders();return}
@@ -773,10 +801,11 @@ async function enableReminders(){
   if(permission!=="granted"){toast(permission==="denied"?"Notificações bloqueadas. Veja o aviso na tela.":"Notificações ainda não ativadas.");return}
   if(!currentUser||!currentHousehold){toast("Crie o espaço familiar (menu Família) antes de ativar.");return}
   await savePushSubscription();
+  pushActive=true;pushError="";syncedPush="";
   notificationFailed=false;
   toast("Lembretes ativados neste aparelho.");
- }catch(e){console.error(e);toast("Não foi possível ativar os lembretes: "+e.message)}
- finally{savingPush=false;checkDueReminders()}
+ }catch(e){console.error(e);pushError=pushErrorText(e);syncedPush="";toast("Não foi possível ativar os lembretes. Veja o aviso na tela.")}
+ finally{savingPush=false;paintBell();checkDueReminders()}
 }
 async function showLocalNotification(body){
  const registration="serviceWorker" in navigator?await navigator.serviceWorker.getRegistration():null;
@@ -785,6 +814,7 @@ async function showLocalNotification(body){
 }
 
 function checkDueReminders(){
+ syncBell();
  if(!currentUser){renderReminderBox([]);return}
  const groups=dueGroups();
  if(groups.length&&notificationState()==="granted"){
