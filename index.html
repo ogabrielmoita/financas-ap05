@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -174,7 +173,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
    </header>
 
    <section id="page-dashboard" class="section active">
-    <div class="notice"><strong>Início oficial: janeiro de 2027.</strong> Cadastre os saldos de abertura com data-base em 01/01/2027. Depois disso, os saldos são atualizados pelas movimentações.</div>
+    <div class="notice"><strong>Cadastre o saldo inicial de cada conta na data em que começar a utilizá-la. Depois disso, os saldos são atualizados pelas movimentações.</div>
     <div class="stats">
      <div class="stat dark"><div class="stat-label">Saldo em contas</div><div id="totalBalance" class="stat-value">R$ 0,00</div><div class="stat-foot">Bancos, carteiras e poupança</div></div>
      <div class="stat"><div class="stat-label">Investimentos</div><div id="totalInvestments" class="stat-value">R$ 0,00</div><div class="stat-foot">Patrimônio investido</div></div>
@@ -208,13 +207,13 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="notice"><strong>Contas a pagar:</strong> cadastre compromissos futuros. Ao marcar como paga, o sistema registra a despesa na conta escolhida e vincula o lançamento à conta, evitando uma baixa sem histórico. Se a despesa já foi lançada manualmente, não marque novamente aqui.</div>
     <div class="stats"><div class="stat dark"><div class="stat-label">Total do mês</div><div id="billPageTotal" class="stat-value">R$ 0,00</div></div><div class="stat"><div class="stat-label">Pagas</div><div id="billPagePaid" class="stat-value positive">R$ 0,00</div></div><div class="stat"><div class="stat-label">Em aberto</div><div id="billPageOpen" class="stat-value negative">R$ 0,00</div></div><div class="stat"><div class="stat-label">Vencidas</div><div id="billPageOverdue" class="stat-value negative">0</div></div></div>
     <div class="grid-two">
-     <div class="panel"><div class="panel-title">Cadastrar conta a pagar</div><form id="billForm"><div class="field"><label>DESCRIÇÃO</label><input id="billDescription" required placeholder="Ex.: Aluguel, energia, internet"></div><div class="form-grid"><div class="field"><label>VALOR (R$)</label><input id="billAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>VENCIMENTO</label><input id="billDueDate" type="date" min="2027-01-01" required></div><div class="field"><label>CATEGORIA</label><select id="billCategory"><option value="">Sem categoria</option></select></div><div class="field"><label>RESPONSÁVEL</label><select id="billOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div></div><div class="field"><label>OBSERVAÇÃO</label><textarea id="billNotes" rows="2"></textarea></div><button class="btn full" type="submit">CADASTRAR CONTA</button><div id="billMessage" class="error"></div></form></div>
+     <div class="panel"><div class="panel-title">Cadastrar conta a pagar</div><form id="billForm"><div class="field"><label>DESCRIÇÃO</label><input id="billDescription" required placeholder="Ex.: Aluguel, energia, internet"></div><div class="form-grid"><div class="field"><label>VALOR (R$)</label><input id="billAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>VENCIMENTO</label><input id="billDueDate" type="date" required></div><div class="field"><label>CATEGORIA</label><select id="billCategory"><option value="">Sem categoria</option></select></div><div class="field"><label>RESPONSÁVEL</label><select id="billOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div></div><div class="field"><label>OBSERVAÇÃO</label><textarea id="billNotes" rows="2"></textarea></div><button class="btn full" type="submit">CADASTRAR CONTA</button><div id="billMessage" class="error"></div></form></div>
      <div class="panel"><div class="panel-title">Contas cadastradas</div><div class="filter-row" style="margin:12px 0"><select id="billFilter"><option value="all">Todas</option><option value="open">Em aberto</option><option value="paid">Pagas</option><option value="overdue">Vencidas</option></select></div><div id="billsList"><div class="empty">Nenhuma conta cadastrada.</div></div></div>
     </div>
    </section>
 
    <section id="page-accounts" class="section">
-    <div class="notice"><strong>Saldo inicial:</strong> informe a posição de cada conta em 01/01/2027. O saldo inicial não é receita. Contas adicionadas depois devem começar em zero.</div>
+    <div class="notice"><strong>Saldo inicial:</strong> informe o saldo existente na data em que cadastrar a conta. O saldo inicial não é receita. Contas adicionadas depois podem começar em zero.</div>
     <div class="grid-two">
      <div class="panel">
       <div class="panel-title">Cadastrar conta</div>
@@ -222,7 +221,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
        <div class="field"><label>NOME DA CONTA</label><input id="accountName" required placeholder="Ex.: Banco principal"></div>
        <div class="field"><label>TIPO DE CONTA</label><select id="accountType"><option value="bank">Conta bancária</option><option value="cash">Dinheiro / carteira</option><option value="savings">Poupança</option><option value="other">Outro</option></select></div>
        <div class="field"><label>TITULARIDADE</label><select id="accountOwner"><option value="shared">Compartilhado</option><option value="me">Meu</option><option value="spouse">Cônjuge</option></select></div>
-       <div class="field"><label>SALDO INICIAL EM 01/01/2027</label><input id="accountOpening" type="number" min="0" step=".01" value="0" required></div>
+       <div class="field"><label>SALDO INICIAL NA DATA DE CADASTRO</label><input id="accountOpening" type="number" min="0" step=".01" value="0" required></div>
        <button class="btn full" type="submit">SALVAR CONTA</button><div id="accountMessage" class="error"></div>
       </form>
      </div>
@@ -277,7 +276,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
      <form id="transactionForm">
       <div class="form-grid">
        <div class="field"><label>TIPO</label><select id="transactionType"><option value="expense">Despesa</option><option value="income">Receita</option><option value="transfer">Transferência entre contas</option></select></div>
-       <div class="field"><label>DATA</label><input id="transactionDate" type="date" min="2027-01-01" value="2027-01-01" required></div>
+       <div class="field"><label>DATA</label><input id="transactionDate" type="date" required></div>
        <div class="field wide"><label>DESCRIÇÃO</label><input id="transactionDescription" required placeholder="Ex.: Supermercado, salário, compra no cartão"></div>
        <div class="field"><label>VALOR (R$)</label><input id="transactionAmount" type="number" min=".01" step=".01" required placeholder="0,00"></div>
        <div class="field" id="accountField"><label>CONTA</label><select id="transactionAccount" required></select></div>
@@ -357,7 +356,8 @@ const SUPABASE_KEY="sb_publishable_8Hv39Khd2dYKarGzJ3urdA_OPtYlxf3";
 
 let ap05Client=null,currentUser=null,currentHousehold=null;
 let accounts=[],balances=[],transactions=[],categories=[],investments=[],payableBills=[];
-let calendarCursor=new Date(),selectedCalendarDate=new Date().toISOString().slice(0,10);
+function todayISO(){const d=new Date();const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`}
+let calendarCursor=new Date(),selectedCalendarDate=todayISO();
 
 const money=v=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(v||0));
 const dateBR=v=>{if(!v)return "-";const p=v.split("-");return `${p[2]}/${p[1]}/${p[0]}`};
@@ -371,7 +371,7 @@ function makeClient(remember){
  const storage=remember?localStorage:sessionStorage;
  return window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 }
-function initClient(){const r=localStorage.getItem("ap05_remember")!=="false";document.getElementById("remember").checked=r;ap05Client=makeClient(r)}
+function initClient(){const r=localStorage.getItem("ap05_remember")!=="false";document.getElementById("remember").checked=r;ap05Client=makeClient(r);const dateInput=document.getElementById("transactionDate");if(dateInput&&!dateInput.value)dateInput.value=todayISO()}
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.remove("hidden");setTimeout(()=>el.classList.add("hidden"),3200)}
 function showError(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg||""}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
@@ -434,6 +434,7 @@ document.getElementById("logoutButton").addEventListener("click",leaveApp);
 
 try{
  initClient();
+ document.getElementById("transactionDate").value=todayISO();
  ap05Client.auth.getSession().then(async({data,error})=>{
   if(error){console.error(error);return}
   if(data.session?.user){try{await enterApp(data.session.user)}catch(e){console.error(e);toast("Erro ao carregar os dados.")}}
@@ -511,7 +512,7 @@ function renderDashboard(){
  document.getElementById("dashboardAccounts").innerHTML=list.length?list.map(accountRow).join(""):'<div class="empty">Cadastre suas contas para visualizar os saldos.</div>';
  document.getElementById("dashboardTransactions").innerHTML=transactions.slice(0,6).map(transactionRow).join("")||'<div class="empty">Nenhuma movimentação registrada.</div>';
  const month=new Date().toISOString().slice(0,7);const monthBills=payableBills.filter(b=>(b.due_date||"").startsWith(month));
- const paid=monthBills.filter(b=>b.status==="paid").reduce((s,b)=>s+Number(b.amount||0),0);const open=monthBills.filter(b=>b.status==="open").reduce((s,b)=>s+Number(b.amount||0),0);const overdue=monthBills.filter(b=>b.status==="open"&&b.due_date<new Date().toISOString().slice(0,10)).length;
+ const paid=monthBills.filter(b=>b.status==="paid").reduce((s,b)=>s+Number(b.amount||0),0);const open=monthBills.filter(b=>b.status==="open").reduce((s,b)=>s+Number(b.amount||0),0);const overdue=monthBills.filter(b=>b.status==="open"&&b.due_date<todayISO()).length;
  [ ["billsTotal",paid+open],["billsPaid",paid],["billsOpen",open],["billsOverdue",overdue] ].forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=typeof v==="number"&&id==="billsOverdue"?String(v):money(v)});
 }
 function accountRow(a){
@@ -557,7 +558,7 @@ document.getElementById("transactionType").addEventListener("change",()=>{
 document.getElementById("accountForm").addEventListener("submit",async e=>{
  e.preventDefault();showError("accountMessage","");
  if(!currentHousehold)return showError("accountMessage","Crie o espaço familiar primeiro.");
- const payload={household_id:currentHousehold.id,name:document.getElementById("accountName").value.trim(),account_type:document.getElementById("accountType").value,owner_label:document.getElementById("accountOwner").value,opening_balance:Number(document.getElementById("accountOpening").value||0),opening_date:"2027-01-01",created_by:currentUser.id};
+ const payload={household_id:currentHousehold.id,name:document.getElementById("accountName").value.trim(),account_type:document.getElementById("accountType").value,owner_label:document.getElementById("accountOwner").value,opening_balance:Number(document.getElementById("accountOpening").value||0),opening_date:todayISO(),created_by:currentUser.id};
  try{
   const {error}=await ap05Client.from("accounts").insert(payload);if(error)throw error;
   e.target.reset();document.getElementById("accountOpening").value="0";toast("Conta cadastrada.");await refreshData();
@@ -568,7 +569,6 @@ document.getElementById("transactionForm").addEventListener("submit",async e=>{
  e.preventDefault();showError("transactionMessage","");
  if(!currentHousehold)return showError("transactionMessage","Configure o espaço familiar primeiro.");
  const type=document.getElementById("transactionType").value,amount=Number(document.getElementById("transactionAmount").value),date=document.getElementById("transactionDate").value;
- if(date<"2027-01-01")return showError("transactionMessage","O controle começa em 01/01/2027.");
  if(!Number.isFinite(amount)||amount<=0)return showError("transactionMessage","Informe um valor maior que zero.");
  const payload={household_id:currentHousehold.id,transaction_type:type,description:document.getElementById("transactionDescription").value.trim(),amount,occurred_on:date,owner_label:document.getElementById("transactionOwner").value,notes:document.getElementById("transactionNotes").value.trim()||null,created_by:currentUser.id};
  if(type==="transfer"){
@@ -584,7 +584,7 @@ document.getElementById("transactionForm").addEventListener("submit",async e=>{
  const b=document.getElementById("transactionButton");b.disabled=true;b.textContent="SALVANDO...";
  try{
   const {error}=await ap05Client.from("transactions").insert(payload);if(error)throw error;
-  e.target.reset();document.getElementById("transactionDate").value="2027-01-01";
+  e.target.reset();document.getElementById("transactionDate").value=todayISO();
   document.getElementById("transactionType").value="expense";document.getElementById("transactionType").dispatchEvent(new Event("change"));
   toast("Movimentação registrada.");await refreshData();showPage("dashboard");
  }catch(err){showError("transactionMessage",err.message)}
@@ -594,7 +594,7 @@ document.getElementById("transactionForm").addEventListener("submit",async e=>{
 
 function populateBillCategory(){const el=document.getElementById("billCategory");if(!el)return;const cur=el.value;el.innerHTML='<option value="">Sem categoria</option>'+categories.filter(c=>c.flow_type==="expense").map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");el.value=cur}
 function renderBills(){
- const today=new Date().toISOString().slice(0,10),month=today.slice(0,7),monthRows=payableBills.filter(b=>(b.due_date||"").startsWith(month));
+ const today=todayISO(),month=today.slice(0,7),monthRows=payableBills.filter(b=>(b.due_date||"").startsWith(month));
  const sum=a=>a.reduce((n,b)=>n+Number(b.amount||0),0),paid=sum(monthRows.filter(b=>b.status==="paid")),open=sum(monthRows.filter(b=>b.status==="open"));const overdue=payableBills.filter(b=>b.status==="open"&&b.due_date<today);
  [["billPageTotal",paid+open],["billPagePaid",paid],["billPageOpen",open],["billPageOverdue",overdue.length]].forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=id.includes("Overdue")?String(v):money(v)});
  const filter=document.getElementById("billFilter")?.value||"all";let rows=[...payableBills];if(filter==="open")rows=rows.filter(b=>b.status==="open");if(filter==="paid")rows=rows.filter(b=>b.status==="paid");if(filter==="overdue")rows=rows.filter(b=>b.status==="open"&&b.due_date<today);
@@ -603,17 +603,64 @@ function renderBills(){
  const upcoming=payableBills.filter(b=>b.status==="open").sort((a,b)=>a.due_date.localeCompare(b.due_date)).slice(0,5);const box=document.getElementById("dashboardBills");if(box)box.innerHTML=upcoming.length?upcoming.map(html).join(""):'<div class="empty">Nenhuma conta em aberto.</div>';
 }
 document.getElementById("billFilter").addEventListener("change",renderBills);
-document.getElementById("billForm").addEventListener("submit",async e=>{e.preventDefault();showError("billMessage","");if(!currentHousehold)return showError("billMessage","Configure o espaço familiar primeiro.");const due=document.getElementById("billDueDate").value;if(due<"2027-01-01")return showError("billMessage","O controle começa em 01/01/2027.");const p={household_id:currentHousehold.id,description:document.getElementById("billDescription").value.trim(),amount:Number(document.getElementById("billAmount").value),due_date:due,status:"open",owner_label:document.getElementById("billOwner").value,category_id:document.getElementById("billCategory").value||null,notes:document.getElementById("billNotes").value.trim()||null,created_by:currentUser.id};try{const {error}=await ap05Client.from("payable_bills").insert(p);if(error)throw error;e.target.reset();toast("Conta cadastrada.");await refreshData()}catch(err){showError("billMessage",err.message)}});
-async function payBill(id){const b=payableBills.find(x=>x.id===id);if(!b||b.status!=="open")return;const options=accounts.filter(a=>a.account_type!=="credit_card");if(!options.length)return alert("Cadastre uma conta bancária antes de registrar o pagamento.");const chosen=prompt("Digite o número da conta usada para pagar:\n"+options.map((a,i)=>`${i+1}. ${a.name}`).join("\n"),"1");if(chosen===null)return;const account=options[Number(chosen)-1];if(!account)return alert("Número de conta inválido.");if(!confirm(`Registrar ${money(b.amount)} como despesa em ${account.name} e marcar esta conta como paga?`))return;try{const tx={household_id:currentHousehold.id,transaction_type:"expense",description:b.description,amount:Number(b.amount),occurred_on:new Date().toISOString().slice(0,10),account_id:account.id,category_id:b.category_id||null,owner_label:b.owner_label||"shared",notes:b.notes||"Pagamento registrado em Contas a pagar",created_by:currentUser.id};const {data,error}=await ap05Client.from("transactions").insert(tx).select("id").single();if(error)throw error;const upd=await ap05Client.from("payable_bills").update({status:"paid",paid_at:new Date().toISOString().slice(0,10),payment_account_id:account.id,transaction_id:data.id}).eq("id",id).eq("household_id",currentHousehold.id);if(upd.error)throw upd.error;toast("Pagamento registrado.");await refreshData()}catch(err){alert("Não foi possível concluir o pagamento: "+err.message+". Verifique se o lançamento foi criado antes de tentar novamente.")}}
-async function cancelBill(id){if(!confirm("Cancelar esta conta a pagar?"))return;const {error}=await ap05Client.from("payable_bills").update({status:"cancelled"}).eq("id",id).eq("household_id",currentHousehold.id);if(error)return alert(error.message);toast("Conta cancelada.");await refreshData()}
-function renderFinanceCalendar(){const box=document.getElementById("financeCalendar");if(!box)return;const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7;document.getElementById("calendarMonth").textContent=first.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});const headers=["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];let h=headers.map(x=>`<div class="calendar-head">${x}</div>`).join("");for(let i=0;i<offset;i++)h+='<div></div>';for(let d=1;d<=days;d++){const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const total=transactions.filter(t=>t.transaction_type==="expense"&&t.occurred_on===date).reduce((s,t)=>s+Number(t.amount||0),0);h+=`<button class="calendar-day ${selectedCalendarDate===date?"selected":""} ${new Date().toISOString().slice(0,10)===date?"today":""}" onclick="selectCalendarDate('${date}')"><strong>${d}</strong>${total?`<small>${money(total).replace("R$","").trim()}</small>`:""}</button>`}box.innerHTML=h;selectCalendarDate(selectedCalendarDate)}
+document.getElementById("billForm").addEventListener("submit",async e=>{e.preventDefault();showError("billMessage","");if(!currentHousehold)return showError("billMessage","Configure o espaço familiar primeiro.");const due=document.getElementById("billDueDate").value;if(!due)return showError("billMessage","Informe o vencimento.");const p={household_id:currentHousehold.id,description:document.getElementById("billDescription").value.trim(),amount:Number(document.getElementById("billAmount").value),due_date:due,status:"open",owner_label:document.getElementById("billOwner").value,category_id:document.getElementById("billCategory").value||null,notes:document.getElementById("billNotes").value.trim()||null,created_by:currentUser.id};try{const {error}=await ap05Client.from("payable_bills").insert(p);if(error)throw error;e.target.reset();toast("Conta cadastrada.");await refreshData()}catch(err){showError("billMessage",err.message)}});
+/* Evita clique duplo: guarda as contas que estão sendo processadas */
+const billsInProgress=new Set();
+async function payBill(id){
+ const b=payableBills.find(x=>x.id===id);if(!b||b.status!=="open"||billsInProgress.has(id))return;
+ const options=accounts.filter(a=>a.account_type!=="credit_card");if(!options.length)return alert("Cadastre uma conta bancária antes de registrar o pagamento.");
+ const chosen=prompt("Digite o número da conta usada para pagar:\n"+options.map((a,i)=>`${i+1}. ${a.name}`).join("\n"),"1");if(chosen===null)return;
+ const account=options[Number(chosen)-1];if(!account)return alert("Número de conta inválido.");
+ if(!confirm(`Registrar ${money(b.amount)} como despesa em ${account.name} e marcar esta conta como paga?`))return;
+ billsInProgress.add(id);
+ try{
+  const householdId=currentHousehold.id;
+  const readBill=()=>ap05Client.from("payable_bills").select("*").eq("id",id).eq("household_id",householdId).single();
+  /* 1. Confere no banco se a conta continua em aberto e com os mesmos dados */
+  const {data:fresh,error:readError}=await readBill();if(readError)throw readError;
+  if(fresh.status!=="open"||Number(fresh.amount)!==Number(b.amount)){await refreshData();return alert("Esta conta foi alterada em outro aparelho ou aba. Confira a lista antes de pagar.")}
+  const amount=Number(fresh.amount);if(!Number.isFinite(amount)||amount<=0)return alert("O valor desta conta é inválido.");
+  /* 2. Lança a despesa */
+  const tx={household_id:householdId,transaction_type:"expense",description:fresh.description,amount,occurred_on:todayISO(),account_id:account.id,category_id:fresh.category_id||null,owner_label:fresh.owner_label||"shared",notes:fresh.notes||"Pagamento registrado em Contas a pagar",created_by:currentUser.id};
+  const {data,error}=await ap05Client.from("transactions").insert(tx).select("id").single();if(error)throw error;
+  /* 3. Marca como paga SOMENTE se ainda estiver em aberto */
+  const upd=await ap05Client.from("payable_bills").update({status:"paid",paid_at:todayISO(),payment_account_id:account.id,transaction_id:data.id}).eq("id",id).eq("household_id",householdId).eq("status","open").select("id");
+  if(upd.error||!upd.data?.length){
+   const check=await readBill();
+   if(check.error)throw new Error("A despesa foi lançada, mas não foi possível confirmar a baixa da conta");
+   if(check.data.transaction_id!==data.id){
+    /* 4. A baixa não aconteceu: apaga a despesa para não ficar em dobro */
+    const undo=await ap05Client.from("transactions").delete().eq("id",data.id).eq("household_id",householdId).select("id");
+    await refreshData();
+    if(undo.error||!undo.data?.length)return alert(`Atenção: a conta NÃO foi baixada, mas a despesa de ${money(amount)} ficou em Movimentações. Não pague de novo por aqui. Apague essa despesa no painel do Supabase.`);
+    return alert("A conta não foi baixada e a despesa foi desfeita. Nada foi cobrado em dobro. Confira a lista e tente novamente.");
+   }
+  }
+  toast("Pagamento registrado.");await refreshData();
+ }catch(err){await refreshData();alert("Não foi possível concluir o pagamento: "+err.message+". Antes de tentar novamente, veja em Movimentações se a despesa já foi lançada.")}
+ finally{billsInProgress.delete(id)}
+}
+async function cancelBill(id){
+ if(billsInProgress.has(id)||!confirm("Cancelar esta conta a pagar?"))return;
+ billsInProgress.add(id);
+ try{
+  /* Só cancela se ainda estiver em aberto (nunca uma conta já paga) */
+  const {data,error}=await ap05Client.from("payable_bills").update({status:"cancelled"}).eq("id",id).eq("household_id",currentHousehold.id).eq("status","open").select("id");
+  if(error)throw error;
+  await refreshData();
+  if(!data?.length)return alert("Nada foi cancelado. A conta pode já ter sido paga ou cancelada em outro aparelho.");
+  toast("Conta cancelada.");
+ }catch(err){alert("Não foi possível cancelar: "+err.message)}
+ finally{billsInProgress.delete(id)}
+}
+function renderFinanceCalendar(){const box=document.getElementById("financeCalendar");if(!box)return;const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7;document.getElementById("calendarMonth").textContent=first.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});const headers=["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];let h=headers.map(x=>`<div class="calendar-head">${x}</div>`).join("");for(let i=0;i<offset;i++)h+='<div></div>';for(let d=1;d<=days;d++){const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const total=transactions.filter(t=>t.transaction_type==="expense"&&t.occurred_on===date).reduce((s,t)=>s+Number(t.amount||0),0);h+=`<button class="calendar-day ${selectedCalendarDate===date?"selected":""} ${todayISO()===date?"today":""}" onclick="selectCalendarDate('${date}')"><strong>${d}</strong>${total?`<small>${money(total).replace("R$","").trim()}</small>`:""}</button>`}box.innerHTML=h;selectCalendarDate(selectedCalendarDate)}
 function selectCalendarDate(date){selectedCalendarDate=date;const rows=transactions.filter(t=>t.occurred_on===date);const box=document.getElementById("calendarDayDetails");if(box)box.innerHTML=`<strong>${dateBR(date)}</strong><br>`+(rows.length?rows.map(t=>`${escapeHTML(t.description)} — ${money(t.amount)} (${typeName(t.transaction_type)})`).join("<br>"):'Nenhum lançamento nesta data.');document.querySelectorAll(".calendar-day").forEach(b=>b.classList.toggle("selected",b.querySelector("strong")?.textContent===String(Number(date.slice(-2)))&&calendarCursor.getMonth()===Number(date.slice(5,7))-1))}
 document.getElementById("calendarPrev").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderFinanceCalendar();renderMonthlyChart()});document.getElementById("calendarNext").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderFinanceCalendar();renderMonthlyChart()});
 function renderMonthlyChart(){const box=document.getElementById("monthlyChart");if(!box)return;const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),days=new Date(y,m+1,0).getDate(),income=Array(days).fill(0),expense=Array(days).fill(0);transactions.forEach(t=>{if(t.occurred_on?.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)){const d=Number(t.occurred_on.slice(-2))-1;if(t.transaction_type==="income")income[d]+=Number(t.amount||0);if(t.transaction_type==="expense")expense[d]+=Number(t.amount||0)}});const max=Math.max(1,...income,...expense);document.getElementById("chartMonthLabel").textContent=new Date(y,m,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});box.innerHTML=Array.from({length:days},(_,i)=>`<div class="chart-col"><div class="chart-bars"><div class="chart-bar income" title="Receitas: ${money(income[i])}" style="height:${income[i]/max*100}%"></div><div class="chart-bar expense" title="Despesas: ${money(expense[i])}" style="height:${expense[i]/max*100}%"></div></div><small>${i+1}</small></div>`).join("")}
 async function enableReminders(){if(!("Notification" in window))return alert("Este navegador não oferece notificações.");const p=await Notification.requestPermission();if(p==="granted"){toast("Permissão de notificações ativada.");checkDueReminders()}else alert("A permissão de notificações não foi concedida.")}
-function checkDueReminders(){if(!currentUser||!("Notification" in window)||Notification.permission!=="granted")return;const today=new Date().toISOString().slice(0,10),due=payableBills.filter(b=>b.status==="open"&&b.due_date<=today);const key="ap05_due_notice_"+currentHousehold?.id+"_"+today;if(due.length&&!sessionStorage.getItem(key)){new Notification("Finanças Ap05",{body:`Você tem ${due.length} conta(s) em aberto, totalizando ${money(due.reduce((s,b)=>s+Number(b.amount||0),0))}.`});sessionStorage.setItem(key,"1")}}
+function checkDueReminders(){if(!currentUser||!("Notification" in window)||Notification.permission!=="granted")return;const today=todayISO(),due=payableBills.filter(b=>b.status==="open"&&b.due_date<=today);const key="ap05_due_notice_"+currentHousehold?.id+"_"+today;if(due.length&&!sessionStorage.getItem(key)){new Notification("Finanças Ap05",{body:`Você tem ${due.length} conta(s) em aberto, totalizando ${money(due.reduce((s,b)=>s+Number(b.amount||0),0))}.`});sessionStorage.setItem(key,"1")}}
 
- /* CARTÕES */
+/* CARTÕES */
 function renderCards(){
  const cards=accounts.filter(a=>a.account_type==="credit_card");
  const cardBalances=balances.filter(a=>a.account_type==="credit_card");
@@ -693,7 +740,10 @@ function renderSettings(){
 }
 async function removeAccount(id){
  const a=accounts.find(x=>x.id===id);if(!a)return;
- const linked=transactions.some(t=>t.account_id===id||t.from_account_id===id||t.to_account_id===id);
+ /* Pergunta ao banco (e não só à tela) se a conta tem movimentações */
+ const {count,error:countError}=await ap05Client.from("transactions").select("id",{count:"exact",head:true}).eq("household_id",currentHousehold.id).or(`account_id.eq.${id},from_account_id.eq.${id},to_account_id.eq.${id}`);
+ if(countError||count===null)return toast("Não foi possível conferir o histórico. Nada foi alterado.");
+ const linked=count>0;
  const msg=linked?"Esta conta possui movimentações. Ela será desativada e seu histórico será preservado. Continuar?":"Excluir esta conta sem movimentações?";
  if(!confirm(msg))return;
  try{
@@ -729,14 +779,14 @@ function addCardForm(){
  <div class="field"><label>LIMITE TOTAL (R$)</label><input id="cardLimit" type="number" min="0" step=".01" required></div>
  <div class="field"><label>DIA DE FECHAMENTO</label><input id="cardClosing" type="number" min="1" max="31" placeholder="Ex.: 10"></div>
  <div class="field"><label>DIA DE VENCIMENTO</label><input id="cardDue" type="number" min="1" max="31" placeholder="Ex.: 17"></div>
- <div class="field"><label>DÍVIDA INICIAL EM 01/01/2027 (R$)</label><input id="cardOpening" type="number" min="0" step=".01" value="0"></div>
+ <div class="field"><label>DÍVIDA INICIAL NA DATA DE CADASTRO (R$)</label><input id="cardOpening" type="number" min="0" step=".01" value="0"></div>
  </div><button class="btn full" type="submit">SALVAR CARTÃO</button><div id="cardMessage" class="error"></div></form>`;
  document.getElementById("page-settings").insertBefore(panel,document.getElementById("page-settings").lastElementChild);
  document.getElementById("cardCreateForm").addEventListener("submit",async e=>{
   e.preventDefault();showError("cardMessage","");
   const closing=Number(document.getElementById("cardClosing").value||0),due=Number(document.getElementById("cardDue").value||0);
   if((closing&&(closing<1||closing>31))||(due&&(due<1||due>31)))return showError("cardMessage","Informe dias entre 1 e 31.");
-  const payload={household_id:currentHousehold.id,name:document.getElementById("cardName").value.trim(),account_type:"credit_card",owner_label:document.getElementById("cardOwner").value,opening_balance:-Math.abs(Number(document.getElementById("cardOpening").value||0)),opening_date:"2027-01-01",credit_limit:Number(document.getElementById("cardLimit").value),card_closing_day:closing||null,card_due_day:due||null,created_by:currentUser.id};
+  const payload={household_id:currentHousehold.id,name:document.getElementById("cardName").value.trim(),account_type:"credit_card",owner_label:document.getElementById("cardOwner").value,opening_balance:-Math.abs(Number(document.getElementById("cardOpening").value||0)),opening_date:todayISO(),credit_limit:Number(document.getElementById("cardLimit").value),card_closing_day:closing||null,card_due_day:due||null,created_by:currentUser.id};
   try{const {error}=await ap05Client.from("accounts").insert(payload);if(error)throw error;e.target.reset();document.getElementById("cardOpening").value="0";toast("Cartão cadastrado.");await refreshData()}
   catch(err){showError("cardMessage",err.message)}
  });
