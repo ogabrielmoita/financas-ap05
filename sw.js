@@ -1,15 +1,41 @@
 /* Service worker do Finanças Ap05.
-   Não guarda NADA em cache: nem páginas, nem dados do Supabase. */
+   Estratégia "internet primeiro" para a página do app.
+   Só guarda uma cópia do index.html (para quando faltar internet).
+   NUNCA guarda dados, login ou respostas do Supabase. */
+const CACHE = "ap05-pagina-v2";
+const PAGINA = "/index.html";
+
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const nomes = await caches.keys();
+    await Promise.all(nomes.filter((n) => n.startsWith("ap05-") && n !== CACHE).map((n) => caches.delete(n)));
+    await self.clients.claim();
+  })());
+});
 
 self.addEventListener("fetch", (event) => {
-  // Só trata a abertura da própria página. Todo o resto (Supabase, login) passa direto.
-  if (event.request.mode !== "navigate") return;
-  event.respondWith(
-    fetch(event.request).catch(() => new Response(
-      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="font-family:sans-serif;background:#E8DDC4;color:#1F3D2B;padding:32px;text-align:center"><h2>Sem internet</h2><p>Conecte-se e abra o app novamente.</p>',
-      { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
-    ))
-  );
+  const request = event.request;
+  const url = new URL(request.url);
+  // Só trata a abertura da página do próprio app. Todo o resto passa direto.
+  if (request.mode !== "navigate" || url.origin !== self.location.origin) return;
+  if (url.pathname !== "/" && url.pathname !== PAGINA) return;
+
+  event.respondWith((async () => {
+    try {
+      const resposta = await fetch(request, { cache: "no-store" });
+      if (resposta.ok && !resposta.redirected) {
+        const copia = resposta.clone();
+        event.waitUntil(caches.open(CACHE).then((c) => c.put(PAGINA, copia)).catch(() => {}));
+      }
+      return resposta;
+    } catch (erro) {
+      const guardada = await caches.match(PAGINA);
+      return guardada || new Response(
+        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="font-family:sans-serif;background:#E8DDC4;color:#1F3D2B;padding:32px;text-align:center"><h2>Sem internet</h2><p>Conecte-se e abra o app novamente.</p>',
+        { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+      );
+    }
+  })());
 });

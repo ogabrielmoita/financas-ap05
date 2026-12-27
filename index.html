@@ -916,7 +916,37 @@ renderSettings=function(){originalRenderSettings();if(currentHousehold)addCardFo
 })();
 /* Instalação como app (PWA) */
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("Service worker não registrado:",e)));
+ /* Aviso de versão nova: só recarrega quando você tocar, para não perder o que está digitando */
+ let avisoMostrado=false;
+ function avisarNovaVersao(){
+  if(avisoMostrado)return;avisoMostrado=true;
+  const botao=document.createElement("button");
+  botao.type="button";botao.className="btn";botao.textContent="Nova versão disponível — toque para atualizar";
+  botao.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:auto;max-width:420px;z-index:40;box-shadow:0 8px 30px #0005";
+  botao.addEventListener("click",()=>location.reload());
+  document.body.appendChild(botao);
+ }
+ /* Na primeira instalação não há versão anterior, então não avisa */
+ const jaTinhaVersao=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(jaTinhaVersao)avisarNovaVersao()});
+
+ /* Percebe quando o index.html publicado mudou, mesmo que o sw.js não tenha mudado */
+ const lerPagina=()=>fetch("/index.html",{cache:"no-store"}).then(r=>r.ok&&!r.redirected?r.text():null).catch(()=>null);
+ let paginaAberta=null;
+
+ window.addEventListener("load",async()=>{
+  let registro=null;
+  try{registro=await navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"})}
+  catch(e){console.warn("Service worker não registrado:",e)}
+  async function procurarAtualizacao(){
+   registro?.update().catch(()=>{});
+   const atual=await lerPagina();if(!atual)return;
+   if(paginaAberta===null)paginaAberta=atual;else if(atual!==paginaAberta)avisarNovaVersao();
+  }
+  procurarAtualizacao();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)procurarAtualizacao()});
+  setInterval(procurarAtualizacao,30*60*1000);
+ });
 }
 </script>
 </body>
